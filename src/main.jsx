@@ -24,8 +24,8 @@ function Brand({ footer = false }) {
     <span className={`brand${footer ? ' footer-brand' : ''}`}>
       <img
         className="brand-logo"
-        src={`${import.meta.env.BASE_URL}src/cf293db8-5084-4caa-a805-b828ee1e4d26.jpeg`}
-        alt="FARMCOX"
+        src={`${import.meta.env.BASE_URL}64f7d062-e130-4626-a594-86ef2edaead9.jpeg`}
+        alt="FARMCOX AGRO-ALLIED LTD"
       />
     </span>
   );
@@ -35,7 +35,7 @@ function App() {
   const [formStatus, setFormStatus] = useState('');
 
   function handleSubmit(event) {
-    event.preventDefault();
+    event.preventEvent();
     setFormStatus('Thank you. Your enquiry is ready to be sent.');
   }
 
@@ -110,8 +110,8 @@ function App() {
             </div>
           </div>
           <div className="container vision-grid">
-            <article><span className="icon">◈</span><h3>Our vision</h3><p>To become a trusted Nigerian animal-health and agro-allied brand recognised for dependable products, responsible business practices and strong customer relationships.</p></article>
-            <article><span className="icon">◎</span><h3>Our commitment</h3><p>We build dependable partnerships with farmers, veterinary professionals, retailers, wholesalers and distributors through quality and customer support.</p></article>
+            <article><span className="icon">◈</span><h3>Our vision</h3><p>To become a trusted Nigerian animal-health and agro-allied brand recognised for dependable products, responsible business practices and useful technical support.</p></article>
+            <article><span className="icon">◎</span><h3>Our commitment</h3><p>We build dependable partnerships with farmers, veterinary professionals, retailers, wholesalers and distributors throughout the livestock value chain.</p></article>
           </div>
         </section>
 
@@ -136,7 +136,7 @@ function App() {
                 );
               })}
             </div>
-            <div className="regulatory-note"><strong>Important:</strong> Product compositions, indications, dosage instructions, pack sizes and other claims are governed by each product’s approved label. Consult the product pack and a qualified veterinary professional for appropriate use.</div>
+            <div className="regulatory-note"><strong>Important:</strong> Product compositions, indications, dosage instructions, pack sizes and other claims are governed by each product’s approved regulatory information.</div>
           </div>
         </section>
 
@@ -154,7 +154,7 @@ function App() {
               ))}
             </div>
           </div>
-          <div className="container lab-note"><p><strong>Laboratory capability:</strong> Our quality-control laboratory is being further developed. Where required, testing and Certificates of Analysis have been supported through an independent qualified laboratory while in-house capability is strengthened.</p></div>
+          <div className="container lab-note"><p><strong>Laboratory capability:</strong> Our quality-control laboratory is being further developed. Where required, testing and Certificates of Analysis are supported through suitable approved laboratories.</p></div>
         </section>
 
         <section className="section partners" id="partners">
@@ -197,7 +197,7 @@ function App() {
           <Brand footer />
           <p>We are Affordable and Reliable.</p>
           <p>RC 843416</p>
-        </footer>
+        </div>
       </footer>
     </>
   );
