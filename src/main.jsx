@@ -22,7 +22,12 @@ const qualityStandards = [
 function Brand({ footer = false }) {
   return (
     <span className={`brand${footer ? ' footer-brand' : ''}`}>
-      <img className="brand-logo" src="/src/cf293db8-5084-4caa-a805-b828ee1e4d26.jpeg" alt="FARMCOX logo" />
+      <img
+        className="brand-logo"
+        src="/src/cf293db8-5084-4caa-a805-b828ee1e4d26.jpeg"
+        alt="FARMCOX"
+        onError={(event) => { event.currentTarget.style.display = 'none'; }}
+      />
       <span className="brand-copy"><strong>FARMCOX</strong><small>AGRO-ALLIED LTD</small></span>
     </span>
   );
@@ -141,7 +146,7 @@ function App() {
         <section className="section quality" id="quality">
           <div className="container quality-grid">
             <div className="quality-copy">
-              <p class="section-label light">Quality assurance</p>
+              <p className="section-label light">Quality assurance</p>
               <h2>Controlled processes.<br />Accountable standards.</h2>
               <p>Product quality depends on controlled processes, suitable premises, trained personnel, documented records and effective quality oversight.</p>
               <a className="text-link" href="#contact">Discuss quality requirements <span>→</span></a>
@@ -195,11 +200,7 @@ function App() {
           <Brand footer />
           <p>We are Affordable and Reliable.</p>
           <p>RC 843416</p>
-        </div>
-        <div className="container footer-bottom">
-          <p>© {new Date().getFullYear()} FARMCOX AGRO-ALLIED LTD</p>
-          <a href="#top">Back to top ↑</a>
-        </div>
+        </footer>
       </footer>
     </>
   );
