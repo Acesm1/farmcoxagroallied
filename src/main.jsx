@@ -22,7 +22,7 @@ const qualityStandards = [
 function Brand({ footer = false }) {
   return (
     <span className={`brand${footer ? ' footer-brand' : ''}`}>
-      <span className="brand-mark" aria-hidden="true">F</span>
+      <img className="brand-logo" src="/src/cf293db8-5084-4caa-a805-b828ee1e4d26.jpeg" alt="FARMCOX logo" />
       <span className="brand-copy"><strong>FARMCOX</strong><small>AGRO-ALLIED LTD</small></span>
     </span>
   );
@@ -33,7 +33,7 @@ function App() {
   const [formStatus, setFormStatus] = useState('');
 
   function handleSubmit(event) {
-    event.preventDefault();
+    event.preventEventDefault();
     setFormStatus('Thank you. Your enquiry is ready to be sent.');
   }
 
@@ -128,9 +128,7 @@ function App() {
                 return (
                   <div className="product-row" role="row" key={product.name}>
                     <strong role="cell">{product.name}</strong>
-                    <span className={`status ${registered ? 'registered' : 'pending'}`} role="cell">
-                      <i />{registered ? 'NAFDAC Registered' : 'Registration Pending'}
-                    </span>
+                    <span className={`status ${registered ? 'registered' : 'pending'}`} role="cell"><i />{registered ? 'NAFDAC Registered' : 'Registration Pending'}</span>
                     <span className="number" role="cell">{product.number || '—'}</span>
                   </div>
                 );
