@@ -4,13 +4,14 @@ Official website for **FARMCOX AGRO-ALLIED LTD** — a Nigerian agro-allied comp
 
 ## Development
 
-This is a responsive, framework-free website built with HTML, CSS and JavaScript.
+This is a responsive React website built with Vite.
 
 ```bash
-python3 -m http.server 4173
+npm install
+npm run dev
 ```
 
-Then visit `http://localhost:4173`.
+Open the local URL printed by Vite. Run `npm run build` to create the production site in `dist/`.
 
 ## Pre-launch requirements
 

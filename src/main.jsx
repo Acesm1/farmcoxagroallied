@@ -1,0 +1,210 @@
+import React, { useState } from 'react';
+import { createRoot } from 'react-dom/client';
+import '../styles.css';
+
+const products = [
+  { name: 'FARMCOX Anticoccidiosis Formula', number: 'A9-102746' },
+  { name: 'FARMCOX (Procaine Penicillin G, Streptomycin Sulphate & Multivitamin) WSP', number: 'A9-102778' },
+  { name: 'FARMCOX Super Vitamin', number: 'A9-102777' },
+  { name: 'FARMCOX Chick Formula', number: 'A9-102780' },
+  { name: 'FARMCOX Antibiotics' },
+  { name: 'FARMCOX Antibacterial Plus' },
+  { name: 'FARMCOX Super Weight Plus' },
+];
+
+const qualityStandards = [
+  'Standard operating procedures and batch manufacturing records',
+  'Material, storage, cleaning and calibration controls',
+  'In-process checks and finished-product assessment',
+  'Traceability documentation and laboratory support',
+];
+
+function Brand({ footer = false }) {
+  return (
+    <span className={`brand${footer ? ' footer-brand' : ''}`}>
+      <span className="brand-mark" aria-hidden="true">F</span>
+      <span className="brand-copy"><strong>FARMCOX</strong><small>AGRO-ALLIED LTD</small></span>
+    </span>
+  );
+}
+
+function App() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [formStatus, setFormStatus] = useState('');
+
+  function handleSubmit(event) {
+    event.preventDefault();
+    setFormStatus('Thank you. Your enquiry is ready to be sent.');
+  }
+
+  function closeMenu() {
+    setMenuOpen(false);
+  }
+
+  return (
+    <>
+      <a className="skip-link" href="#main">Skip to content</a>
+      <header className="site-header" id="top">
+        <div className="container nav-wrap">
+          <a className="brand" href="#top" aria-label="FARMCOX home"><Brand /></a>
+          <button
+            className="menu-toggle"
+            type="button"
+            aria-expanded={menuOpen}
+            aria-controls="main-nav"
+            onClick={() => setMenuOpen((open) => !open)}
+          >
+            <span /><span /><span /><span className="sr-only">Menu</span>
+          </button>
+          <nav className={`main-nav${menuOpen ? ' open' : ''}`} id="main-nav" aria-label="Main navigation">
+            <a href="#about" onClick={closeMenu}>About</a>
+            <a href="#products" onClick={closeMenu}>Products</a>
+            <a href="#quality" onClick={closeMenu}>Quality</a>
+            <a href="#partners" onClick={closeMenu}>Partners</a>
+            <a className="nav-contact" href="#contact" onClick={closeMenu}>Contact us</a>
+          </nav>
+        </div>
+      </header>
+
+      <main id="main">
+        <section className="hero">
+          <div className="hero-pattern" aria-hidden="true" />
+          <div className="container hero-grid">
+            <div className="hero-copy">
+              <p className="eyebrow">Affordable <span>•</span> Reliable</p>
+              <h1>Animal health.<br /><em>Dependable support.</em></h1>
+              <p className="hero-lead">Practical veterinary pharmaceutical and animal-health products for poultry and livestock production across Nigeria.</p>
+              <div className="hero-actions">
+                <a className="button button-primary" href="#products">Explore products <span aria-hidden="true">→</span></a>
+                <a className="button button-secondary" href="#contact">Talk to our team</a>
+              </div>
+            </div>
+            <div className="hero-visual" aria-label="FARMCOX agricultural support">
+              <div className="visual-ring ring-one" /><div className="visual-ring ring-two" />
+              <div className="hero-card">
+                <span className="card-kicker">Built for</span>
+                <strong>Better<br />Animal Care</strong>
+                <div className="card-stat"><span>Quality</span><span>Responsibility</span><span>Support</span></div>
+              </div>
+              <div className="leaf leaf-one" aria-hidden="true" /><div className="leaf leaf-two" aria-hidden="true" />
+            </div>
+          </div>
+        </section>
+
+        <section className="trust-bar" aria-label="Company values">
+          <div className="container trust-grid">
+            <div><span>01</span><strong>Quality focused</strong></div>
+            <div><span>02</span><strong>Responsible use</strong></div>
+            <div><span>03</span><strong>Nationwide support</strong></div>
+          </div>
+        </section>
+
+        <section className="section about" id="about">
+          <div className="container about-grid">
+            <div><p className="section-label">About FARMCOX</p><h2>Practical solutions for a stronger livestock sector.</h2></div>
+            <div className="about-copy">
+              <p>FARMCOX AGRO-ALLIED LTD is committed to making practical animal-health products accessible to the livestock sector.</p>
+              <p>Our approach is built around documented processes, quality oversight, accurate product information and strong relationships throughout the animal-health value chain.</p>
+            </div>
+          </div>
+          <div className="container vision-grid">
+            <article><span className="icon">◈</span><h3>Our vision</h3><p>To become a trusted Nigerian animal-health and agro-allied brand recognised for dependable products, responsible business practices and strong customer relationships.</p></article>
+            <article><span className="icon">◎</span><h3>Our commitment</h3><p>We build dependable partnerships with farmers, veterinary professionals, retailers, wholesalers and distributors through quality and customer support.</p></article>
+          </div>
+        </section>
+
+        <section className="section products" id="products">
+          <div className="container">
+            <div className="section-heading">
+              <div><p className="section-label">Our products</p><h2>Animal-health solutions you can review.</h2></div>
+              <p>Four products currently have NAFDAC registration numbers. Three additional products are undergoing registration.</p>
+            </div>
+            <div className="product-table" role="table" aria-label="FARMCOX product regulatory status">
+              <div className="product-row table-head" role="row">
+                <span role="columnheader">Product</span><span role="columnheader">Regulatory status</span><span role="columnheader">NAFDAC number</span>
+              </div>
+              {products.map((product) => {
+                const registered = Boolean(product.number);
+                return (
+                  <div className="product-row" role="row" key={product.name}>
+                    <strong role="cell">{product.name}</strong>
+                    <span className={`status ${registered ? 'registered' : 'pending'}`} role="cell">
+                      <i />{registered ? 'NAFDAC Registered' : 'Registration Pending'}
+                    </span>
+                    <span className="number" role="cell">{product.number || '—'}</span>
+                  </div>
+                );
+              })}
+            </div>
+            <div className="regulatory-note"><strong>Important:</strong> Product compositions, indications, dosage instructions, pack sizes and other claims are governed by each product’s approved label. Consult the product pack and a qualified veterinary professional for appropriate use.</div>
+          </div>
+        </section>
+
+        <section className="section quality" id="quality">
+          <div className="container quality-grid">
+            <div className="quality-copy">
+              <p className="section-label light">Quality assurance</p>
+              <h2>Controlled processes.<br />Accountable standards.</h2>
+              <p>Product quality depends on controlled processes, suitable premises, trained personnel, documented records and effective quality oversight.</p>
+              <a className="text-link" href="#contact">Discuss quality requirements <span>→</span></a>
+            </div>
+            <div className="quality-list">
+              {qualityStandards.map((standard, index) => (
+                <article key={standard}><span>{`0${index + 1}`}</span><p>{standard}</p></article>
+              ))}
+            </div>
+          </div>
+          <div className="container lab-note"><p><strong>Laboratory capability:</strong> Our quality-control laboratory is being further developed. Where required, testing and Certificates of Analysis have been supported through an independent qualified laboratory while in-house capability is strengthened.</p></div>
+        </section>
+
+        <section className="section partners" id="partners">
+          <div className="container partners-grid">
+            <div><p className="section-label">Distribution</p><h2>Let’s grow dependable partnerships.</h2></div>
+            <div>
+              <p>We welcome enquiries from agro-veterinary wholesalers, retailers, commercial farms and qualified regional distributors.</p>
+              <p>Contact FARMCOX to discuss product availability, distribution opportunities, commercial terms and customer support.</p>
+              <a className="button button-dark" href="#contact">Become a partner <span>→</span></a>
+            </div>
+          </div>
+        </section>
+
+        <section className="section contact" id="contact">
+          <div className="container">
+            <p className="section-label">Contact us</p><h2>Start a conversation.</h2>
+            <div className="contact-grid">
+              <div className="contact-details">
+                <article><span>Head office</span><p>No. 2 Sanuolu Street, Somolu,<br />Lagos State, Nigeria</p></article>
+                <article><span>Factory</span><p>No. 5B Kanfrie Street, Bayan Dutse,<br />Narayi, Kaduna State, Nigeria</p></article>
+                <article><span>Telephone</span><a href="tel:+2348069684794">08069684794</a></article>
+                <article><span>Email</span><a href="mailto:rokahaco@gmail.com">rokahaco@gmail.com</a></article>
+                <article><span>Website</span><a href="https://www.farmcoxagroallied.com">www.farmcoxagroallied.com</a></article>
+              </div>
+              <form className="contact-form" onSubmit={handleSubmit}>
+                <label>Full name<input type="text" name="name" required /></label>
+                <label>Business email<input type="email" name="email" required /></label>
+                <label>Enquiry type<select name="type"><option>Product information</option><option>Distribution opportunity</option><option>Commercial partnership</option><option>General enquiry</option></select></label>
+                <label>Message<textarea name="message" rows="5" required /></label>
+                <button className="button button-primary" type="submit">Send enquiry <span>→</span></button>
+                <p className="form-status" role="status">{formStatus}</p>
+              </form>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer className="footer">
+        <div className="container footer-grid">
+          <Brand footer />
+          <p>We are Affordable and Reliable.</p>
+          <p>RC 843416</p>
+        </div>
+        <div className="container footer-bottom">
+          <p>© {new Date().getFullYear()} FARMCOX AGRO-ALLIED LTD</p>
+          <a href="#top">Back to top ↑</a>
+        </div>
+      </footer>
+    </>
+  );
+}
+
+createRoot(document.getElementById('root')).render(<App />);
