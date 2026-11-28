@@ -25,10 +25,12 @@ function Brand({ footer = false }) {
       <img
         className="brand-logo"
         src="/src/cf293db8-5084-4caa-a805-b828ee1e4d26.jpeg"
-        alt="FARMCOX"
-        onError={(event) => { event.currentTarget.style.display = 'none'; }}
+        alt="FARMCOX logo"
       />
-      <span className="brand-copy"><strong>FARMCOX</strong><small>AGRO-ALLIED LTD</small></span>
+      <span className="brand-copy">
+        <strong>FARMCOX</strong>
+        <small>AGRO-ALLIED LTD</small>
+      </span>
     </span>
   );
 }
