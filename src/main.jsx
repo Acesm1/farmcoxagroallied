@@ -24,12 +24,13 @@ function Brand({ footer = false }) {
     <span className={`brand${footer ? ' footer-brand' : ''}`}>
       <img
         className="brand-logo"
-        src={`${import.meta.env.BASE_URL}64f7d062-e130-4626-a594-86ef2edaead9.jpeg`}
+        src="/64f7d062-e130-4626-a594-86ef2edaead9.jpeg"
         alt="FARMCOX AGRO-ALLIED LTD"
       />
     </span>
   );
 }
+
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [formStatus, setFormStatus] = useState('');
@@ -154,7 +155,7 @@ function App() {
               ))}
             </div>
           </div>
-          <div class="container lab-note"><p><strong>Laboratory capability:</strong> Our quality-control laboratory is being further developed. Where required, testing and Certificates of Analysis are supported through suitable approved laboratories.</p></div>
+          <div className="container lab-note"><p><strong>Laboratory capability:</strong> Our quality-control laboratory is being further developed. Where required, testing and Certificates of Analysis are supported through suitable approved laboratories.</p></div>
         </section>
 
         <section className="section partners" id="partners">
