@@ -1,1 +1,6 @@
-Vercel deployment configuration for the static website.
+{
+  "framework": null,
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "installCommand": "npm install"
+}
