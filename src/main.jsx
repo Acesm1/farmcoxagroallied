@@ -7,9 +7,9 @@ const products = [
   { name: 'FARMCOX (Procaine Penicillin G, Streptomycin Sulphate & Multivitamin) WSP', number: 'A9-102778' },
   { name: 'FARMCOX Super Vitamin', number: 'A9-102777' },
   { name: 'FARMCOX Chick Formula', number: 'A9-102780' },
-  { name: 'FARMCOX Antibiotics' },
-  { name: 'FARMCOX Antibacterial Plus' },
-  { name: 'FARMCOX Super Weight Plus' },
+  { name: 'FARMCOX Antibiotics', number: 'A9-102873' },
+  { name: 'FARMCOX Antibacterial Plus', number: 'A9-102874' },
+  { name: 'FARMCOX Super Weight Plus', number: 'A9-102872' },
 ];
 
 const qualityStandards = [
@@ -33,7 +33,7 @@ function App() {
   const [formStatus, setFormStatus] = useState('');
 
   function handleSubmit(event) {
-    event.preventEventDefault();
+    event.preventDefault();
     setFormStatus('Thank you. Your enquiry is ready to be sent.');
   }
 
@@ -117,7 +117,7 @@ function App() {
           <div className="container">
             <div className="section-heading">
               <div><p className="section-label">Our products</p><h2>Animal-health solutions you can review.</h2></div>
-              <p>Four products currently have NAFDAC registration numbers. Three additional products are undergoing registration.</p>
+              <p>Seven products are listed below with their NAFDAC registration numbers.</p>
             </div>
             <div className="product-table" role="table" aria-label="FARMCOX product regulatory status">
               <div className="product-row table-head" role="row">
@@ -141,7 +141,7 @@ function App() {
         <section className="section quality" id="quality">
           <div className="container quality-grid">
             <div className="quality-copy">
-              <p className="section-label light">Quality assurance</p>
+              <p class="section-label light">Quality assurance</p>
               <h2>Controlled processes.<br />Accountable standards.</h2>
               <p>Product quality depends on controlled processes, suitable premises, trained personnel, documented records and effective quality oversight.</p>
               <a className="text-link" href="#contact">Discuss quality requirements <span>→</span></a>
