@@ -35,7 +35,7 @@ function App() {
   const [formStatus, setFormStatus] = useState('');
 
   function handleSubmit(event) {
-    event.preventEvent();
+    event.preventDefault();
     setFormStatus('Thank you. Your enquiry is ready to be sent.');
   }
 
@@ -154,7 +154,7 @@ function App() {
               ))}
             </div>
           </div>
-          <div className="container lab-note"><p><strong>Laboratory capability:</strong> Our quality-control laboratory is being further developed. Where required, testing and Certificates of Analysis are supported through suitable approved laboratories.</p></div>
+          <div class="container lab-note"><p><strong>Laboratory capability:</strong> Our quality-control laboratory is being further developed. Where required, testing and Certificates of Analysis are supported through suitable approved laboratories.</p></div>
         </section>
 
         <section className="section partners" id="partners">
