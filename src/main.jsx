@@ -24,17 +24,12 @@ function Brand({ footer = false }) {
     <span className={`brand${footer ? ' footer-brand' : ''}`}>
       <img
         className="brand-logo"
-        src="/src/cf293db8-5084-4caa-a805-b828ee1e4d26.jpeg"
-        alt="FARMCOX logo"
+        src={`${import.meta.env.BASE_URL}src/cf293db8-5084-4caa-a805-b828ee1e4d26.jpeg`}
+        alt="FARMCOX"
       />
-      <span className="brand-copy">
-        <strong>FARMCOX</strong>
-        <small>AGRO-ALLIED LTD</small>
-      </span>
     </span>
   );
 }
-
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [formStatus, setFormStatus] = useState('');
