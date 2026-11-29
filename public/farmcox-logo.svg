@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 440" role="img" aria-labelledby="logo-title logo-description">
+  <title id="logo-title">FARMCOX Agro-Allied Ltd</title>
+  <desc id="logo-description">FARMCOX logo with a barn, hen and eggs, the company name, and the tagline We are Affordable and Reliable.</desc>
+  <defs>
+    <style>
+      .brand-green { fill: #0D2912; }
+      .brand-orange { fill: #E86A17; }
+      .brand-yellow { fill: #FBB418; }
+      .brand-white { fill: #FFFFFF; }
+      .stroke-green { stroke: #0D2912; fill: none; }
+      .stroke-orange { stroke: #E86A17; fill: none; }
+      .text-main {
+        font-family: 'Arial Narrow', 'Roboto Condensed', 'Helvetica Neue', Arial, sans-serif;
+        font-weight: 800;
+        font-size: 108px;
+        letter-spacing: -1px;
+      }
+      .text-sub {
+        font-family: 'Arial', 'Helvetica Neue', sans-serif;
+        font-weight: 800;
+        font-size: 46px;
+        letter-spacing: 5.5px;
+      }
+      .text-tagline {
+        font-family: 'Georgia', 'Times New Roman', serif;
+        font-style: italic;
+        font-weight: 700;
+        font-size: 27px;
+      }
+    </style>
+  </defs>
+  <rect width="800" height="440" fill="#F8F9FA" />
+  <g id="farmcox-icon">
+    <polygon points="62,92 62,42 98,42 98,62" class="brand-green" />
+    <polygon points="242,74 306,74 382,172 320,172" class="brand-orange" />
+    <polygon points="354,112 414,112 468,172 410,172" class="brand-green" />
+    <path d="M 155,8 L 8,168 L 38,168 L 38,325 L 786,325 L 786,304 L 272,304 L 272,168 L 302,168 Z" class="brand-green" />
+    <path d="M 60,262 A 95,95 0 1,1 250,262 Z" class="brand-white" />
+    <path d="M 67,258 A 88,88 0 1,1 243,258 Z" class="brand-yellow" />
+    <g class="stroke-green" stroke-width="3.2">
+      <circle cx="104" cy="252" r="11" />
+      <circle cx="129" cy="252" r="11" />
+      <circle cx="155" cy="252" r="11" />
+      <circle cx="180" cy="252" r="11" />
+      <circle cx="205" cy="252" r="11" />
+    </g>
+    <path d="M 122,243 C 108,238 100,222 102,202 C 103,190 108,180 106,174 C 102,174 98,170 101,166 C 96,164 97,158 103,158 C 102,152 107,148 111,152 C 113,147 119,148 119,153 C 124,152 126,157 123,161 C 127,168 130,180 138,188 C 150,198 175,198 192,188 C 202,182 210,176 218,178 C 217,183 221,185 219,189 C 222,192 220,197 216,199 C 216,216 205,236 188,243 Z" class="brand-green" />
+  </g>
+  <text x="285" y="290" class="text-main" textLength="498" lengthAdjust="spacingAndGlyphs"><tspan class="brand-green">FARM</tspan><tspan class="brand-orange">COX</tspan></text>
+  <text x="38" y="384" class="text-sub brand-green" textLength="748" lengthAdjust="spacingAndGlyphs">AGRO-ALLIED LTD</text>
+  <line x1="38" y1="418" x2="132" y2="418" class="stroke-orange" stroke-width="2.5" />
+  <text x="412" y="425" class="text-tagline brand-green" text-anchor="middle">We are Affordable and Reliable</text>
+  <line x1="692" y1="418" x2="786" y2="418" class="stroke-orange" stroke-width="2.5" />
+</svg>
