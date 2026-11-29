@@ -34,6 +34,7 @@ function Brand({ footer = false }) {
     </span>
   );
 }
+
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [formStatus, setFormStatus] = useState('');
@@ -122,18 +123,9 @@ function App() {
         <section className="brand-gallery" aria-label="FARMCOX company gallery">
           <div className="container">
             <div className="gallery-grid">
-              <figure className="gallery-main">
-                <img src={officeImage} alt="FARMCOX office reception and welcome area" />
-                <figcaption>Our brand, presented professionally</figcaption>
-              </figure>
-              <figure>
-                <img src={welcomeBrochureImage} alt="FARMCOX company welcome brochure" />
-                <figcaption>Company profile and service overview</figcaption>
-              </figure>
-              <figure>
-                <img src={dressCodeImage} alt="FARMCOX official factory and sales dress code" />
-                <figcaption>Official dress code</figcaption>
-              </figure>
+              <figure className="gallery-main"><img src={officeImage} alt="FARMCOX office reception and welcome area" /><figcaption>Our brand, presented professionally</figcaption></figure>
+              <figure><img src={welcomeBrochureImage} alt="FARMCOX company welcome brochure" /><figcaption>Company profile and service overview</figcaption></figure>
+              <figure><img src={dressCodeImage} alt="FARMCOX official factory and sales dress code" /><figcaption>Official dress code</figcaption></figure>
             </div>
           </div>
         </section>
@@ -227,9 +219,32 @@ function App() {
 
       <footer className="footer">
         <div className="container footer-grid">
-          <Brand footer />
-          <p>We are Affordable and Reliable.</p>
-          <p>RC 843416</p>
+          <div className="footer-about">
+            <Brand footer />
+            <p>Dependable veterinary pharmaceutical and animal-health solutions for poultry and livestock producers across Nigeria.</p>
+            <p className="footer-motto">Affordable <span>•</span> Reliable</p>
+          </div>
+
+          <div className="footer-links">
+            <h3>Explore</h3>
+            <a href="#about">About us</a>
+            <a href="#products">Our products</a>
+            <a href="#quality">Quality assurance</a>
+            <a href="#partners">Distribution partners</a>
+          </div>
+
+          <div className="footer-contact">
+            <h3>Get in touch</h3>
+            <p>No. 2 Sanuolu Street, Somolu, Lagos State, Nigeria</p>
+            <a href="tel:+2348069684794">08069684794</a>
+            <a href="mailto:rokahaco@gmail.com">rokahaco@gmail.com</a>
+            <p>RC 843416</p>
+          </div>
+        </div>
+
+        <div className="container footer-bottom">
+          <p>© {new Date().getFullYear()} FARMCOX AGRO-ALLIED LTD. All rights reserved.</p>
+          <a href="#top">Back to top ↑</a>
         </div>
       </footer>
     </>
