@@ -227,10 +227,10 @@ function App() {
 
           <div className="footer-links">
             <h3>Explore</h3>
-            <a href="#about">About us</a>
-            <a href="#products">Our products</a>
-            <a href="#quality">Quality assurance</a>
-            <a href="#partners">Distribution partners</a>
+            <a href="#about">About us</a><br></br>
+            <a href="#products">Our products</a><br></br>
+            <a href="#quality">Quality assurance</a><br></br>
+            <a href="#partners">Distribution partners</a><br></br>
           </div>
 
           <div className="footer-contact">
