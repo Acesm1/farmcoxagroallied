@@ -1,0 +1,26 @@
+/* Use the supplied FARMCOX wordmark in the existing header and footer logo slots. */
+.brand-logo {
+  content: url("/farmcox-logo.svg");
+  width: 132px;
+  height: auto;
+  max-height: 74px;
+  object-fit: contain;
+}
+
+.footer-brand .brand-logo {
+  width: 170px;
+  height: auto;
+  max-height: 94px;
+}
+
+@media (max-width: 650px) {
+  .brand-logo {
+    width: 112px;
+    max-height: 64px;
+  }
+
+  .footer-brand .brand-logo {
+    width: 150px;
+    max-height: 84px;
+  }
+}
