@@ -236,8 +236,8 @@ function App() {
           <div className="footer-contact">
             <h3>Get in touch</h3>
             <p>No. 2 Sanuolu Street, Somolu, Lagos State, Nigeria</p>
-            <a href="tel:+2348069684794">08069684794</a>
-            <a href="mailto:rokahaco@gmail.com">rokahaco@gmail.com</a>
+            <a href="tel:+2348069684794">08069684794</a><br></br>
+            <a href="mailto:rokahaco@gmail.com">rokahaco@gmail.com</a><br></br>
             <p>RC 843416</p>
           </div>
         </div>
