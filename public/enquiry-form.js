@@ -1,8 +1,10 @@
 (() => {
-  const form = document.querySelector('.contact-form');
-  if (!form) return;
+  // React renders the contact form after this script can run, so delegate the
+  // submit handler from document instead of looking for the form immediately.
+  document.addEventListener('submit', async (event) => {
+    const form = event.target.closest?.('.contact-form');
+    if (!form) return;
 
-  form.addEventListener('submit', async (event) => {
     event.preventDefault();
     event.stopImmediatePropagation();
     const button = form.querySelector('button[type="submit"]');
