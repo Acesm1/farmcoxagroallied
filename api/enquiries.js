@@ -31,8 +31,10 @@ function isAuthorized(req) {
 }
 
 async function kvCommand(command) {
-  const url = process.env.KV_REST_API_URL;
-  const token = process.env.KV_REST_API_TOKEN;
+  // Upstash's Vercel integration creates UPSTASH_* variables. Keep KV_* as
+  // supported aliases for existing/manual configurations.
+  const url = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
+  const token = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
   if (!url || !token) throw new Error('Inbox storage is not configured.');
   const response = await fetch(url, {
     method: 'POST',
@@ -52,7 +54,7 @@ export default async function handler(req, res) {
       return sendJson(res, 200, { messages: (rows || []).map((row) => JSON.parse(row)) });
     } catch (error) {
       console.error('Could not load customer enquiries:', error);
-      return sendJson(res, 503, { error: 'Could not load the inbox. Check that the Vercel KV settings are configured.' });
+      return sendJson(res, 503, { error: 'Could not load the inbox. Check that the Upstash Redis settings are configured.' });
     }
   }
 
