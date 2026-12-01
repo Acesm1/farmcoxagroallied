@@ -17,7 +17,7 @@
     <a class="back" href="/admin.html">← Back to admin dashboard</a>
     <section class="card login" id="login">
       <h2>Customer enquiries</h2>
-      <p>Enter the inbox access token configured in your Vercel project settings.</p>
+      <p>Enter the inbox access token configured in your Vercel project settings. You can stay signed in on this device until you sign out.</p>
       <form id="login-form"><label for="token">Inbox access token</label><input class="field" id="token" type="password" autocomplete="current-password" required><p class="status" id="login-status" role="status"></p><button class="button" type="submit">Open inbox</button></form>
     </section>
     <section class="hidden" id="inbox">
@@ -30,15 +30,15 @@
     </section>
   </main>
   <script>
-    const tokenKey='farmcox-inbox-token';let token=sessionStorage.getItem(tokenKey)||'';let messages=[];let selectedId='';
+    const tokenKey='farmcox-inbox-token';let token=localStorage.getItem(tokenKey)||'';let messages=[];let selectedId='';
     const byId=(id)=>document.getElementById(id);const login=byId('login');const inbox=byId('inbox');
     function showLogin(){login.classList.remove('hidden');inbox.classList.add('hidden')}
     function showInbox(){login.classList.add('hidden');inbox.classList.remove('hidden')}
     function escapeHtml(value=''){return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
     function render(){const q=byId('search').value.trim().toLowerCase();const found=messages.filter(m=>`${m.name} ${m.email} ${m.type} ${m.message}`.toLowerCase().includes(q));byId('list').innerHTML=found.length?found.map(m=>`<button class="item${selectedId===m.id?' selected':''}" data-id="${escapeHtml(m.id)}"><strong>${escapeHtml(m.name)}</strong><span>${escapeHtml(m.type)} · ${new Date(m.date).toLocaleString()}</span><span>${escapeHtml(m.email)}</span><span>${escapeHtml(m.message.slice(0,110))}${m.message.length>110?'…':''}</span></button>`).join(''):'<div class="empty">No customer enquiries yet.</div>';byId('list').querySelectorAll('[data-id]').forEach(button=>button.addEventListener('click',()=>{selectedId=button.dataset.id;render();renderDetail()}));renderDetail()}
     function renderDetail(){const m=messages.find(item=>item.id===selectedId);byId('detail').innerHTML=m?`<h2>${escapeHtml(m.name)}</h2><div class="detail-meta"><div><strong>Email:</strong> <a href="mailto:${escapeHtml(m.email)}">${escapeHtml(m.email)}</a></div><div><strong>Type:</strong> ${escapeHtml(m.type)}</div><div><strong>Received:</strong> ${new Date(m.date).toLocaleString()}</div></div><hr><p class="detail-message">${escapeHtml(m.message)}</p>`:'<div class="empty">Choose an enquiry to read its message.</div>'}
-    async function load(){byId('inbox-status').textContent='Loading enquiries…';try{const response=await fetch('/api/enquiries',{headers:{Authorization:`Bearer ${token}`}});const result=await response.json();if(response.status===401){sessionStorage.removeItem(tokenKey);token='';showLogin();byId('login-status').textContent=result.error;return}if(!response.ok)throw new Error(result.error||'Could not load inbox.');messages=result.messages||[];if(!messages.some(m=>m.id===selectedId))selectedId=messages[0]?.id||'';byId('inbox-status').textContent=`${messages.length} ${messages.length===1?'enquiry':'enquiries'} · showing up to the latest 100`;render()}catch(error){byId('inbox-status').textContent=error.message} }
-    byId('login-form').addEventListener('submit',async e=>{e.preventDefault();token=byId('token').value;sessionStorage.setItem(tokenKey,token);showInbox();await load()});byId('refresh').addEventListener('click',load);byId('search').addEventListener('input',render);byId('logout').addEventListener('click',()=>{sessionStorage.removeItem(tokenKey);token='';byId('token').value='';showLogin()});
+    async function load(){byId('inbox-status').textContent='Loading enquiries…';try{const response=await fetch('/api/enquiries',{headers:{Authorization:`Bearer ${token}`}});const result=await response.json();if(response.status===401){localStorage.removeItem(tokenKey);token='';showLogin();byId('login-status').textContent=result.error;return}if(!response.ok)throw new Error(result.error||'Could not load inbox.');messages=result.messages||[];if(!messages.some(m=>m.id===selectedId))selectedId=messages[0]?.id||'';byId('inbox-status').textContent=`${messages.length} ${messages.length===1?'enquiry':'enquiries'} · showing up to the latest 100`;render()}catch(error){byId('inbox-status').textContent=error.message} }
+    byId('login-form').addEventListener('submit',async e=>{e.preventDefault();token=byId('token').value;localStorage.setItem(tokenKey,token);showInbox();await load()});byId('refresh').addEventListener('click',load);byId('search').addEventListener('input',render);byId('logout').addEventListener('click',()=>{localStorage.removeItem(tokenKey);token='';byId('token').value='';showLogin()});
     if(token){showInbox();load()}else showLogin();
   </script>
 </body>
