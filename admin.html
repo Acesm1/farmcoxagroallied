@@ -9,8 +9,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    .customer-inbox-link{position:fixed;right:18px;bottom:18px;z-index:1000;padding:12px 18px;border-radius:999px;background:#b8d95b;color:#10271d;text-decoration:none;font:700 14px 'DM Sans',sans-serif;box-shadow:0 6px 24px #0002}
+    .customer-inbox-link:hover{background:#c9e875}
+  </style>
 </head>
 <body>
+  <a class="customer-inbox-link" href="/inbox.html">Customer enquiries inbox ↗</a>
   <div id="admin-root"></div>
   <script type="module" src="/src/admin.jsx"></script>
 </body>
