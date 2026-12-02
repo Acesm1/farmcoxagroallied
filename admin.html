@@ -10,9 +10,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
   <style>
-    .customer-inbox-link{position:fixed;right:18px;bottom:18px;z-index:1000;padding:12px 18px;border-radius:999px;background:#b8d95b;color:#10271d;text-decoration:none;font:700 14px 'DM Sans',sans-serif;box-shadow:0 6px 24px #0002}
-    .customer-inbox-link:hover{background:#c9e875}
+    #admin-root{visibility:hidden}.customer-inbox-link{position:fixed;right:18px;bottom:18px;z-index:1000;padding:12px 18px;border-radius:999px;background:#b8d95b;color:#10271d;text-decoration:none;font:700 14px 'DM Sans',sans-serif;box-shadow:0 6px 24px #0002}.customer-inbox-link:hover{background:#c9e875}
+    #supabase-admin-gate{position:fixed;inset:0;z-index:2000;display:grid;place-items:center;overflow:auto;padding:24px;background:#f4f6f1;color:#17231c;font-family:'DM Sans',sans-serif}#supabase-admin-gate .auth-card{width:min(100%,480px);padding:32px;background:#fff;border:1px solid #e1e7de;border-radius:20px;box-shadow:0 20px 70px #12210f20}#supabase-admin-gate h1{font:800 30px Manrope,sans-serif;margin:8px 0 12px}#supabase-admin-gate p{line-height:1.55;color:#58665a}#supabase-admin-gate .auth-kicker{font-size:12px;font-weight:800;letter-spacing:.12em;color:#527d45}#supabase-admin-gate label{display:block;margin:18px 0 7px;font-weight:700}#supabase-admin-gate input{display:block;width:100%;margin-top:7px;padding:13px;border:1px solid #cbd4c8;border-radius:9px;font:inherit}#supabase-admin-gate .auth-button{width:100%;margin-top:20px;padding:13px;border:0;border-radius:9px;background:#194932;color:#fff;font:700 16px inherit;cursor:pointer}#supabase-admin-gate .auth-error{color:#a12727;min-height:20px}#supabase-admin-gate .auth-back{color:#375a34}#supabase-admin-gate .auth-qr{display:block;max-width:220px;width:100%;margin:16px auto}#supabase-admin-gate [hidden]{display:none!important}
   </style>
+  <script type="module" src="/src/admin-auth.js"></script>
 </head>
 <body>
   <a class="customer-inbox-link" href="/inbox.html">Customer enquiries inbox ↗</a>

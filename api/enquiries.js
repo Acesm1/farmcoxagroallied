@@ -1,5 +1,3 @@
-import { timingSafeEqual } from 'node:crypto';
-
 const STORE_KEY = 'farmcox:customer-enquiries';
 const ENQUIRY_TYPES = new Set([
   'Product information',
@@ -21,18 +19,34 @@ function escapeHtml(value) {
   })[character]);
 }
 
-function isAuthorized(req) {
-  const expected = process.env.ADMIN_INBOX_TOKEN || '';
-  const supplied = (req.headers.authorization || '').replace(/^Bearer\s+/i, '');
-  if (!expected || !supplied) return false;
-  const expectedBuffer = Buffer.from(expected);
-  const suppliedBuffer = Buffer.from(supplied);
-  return expectedBuffer.length === suppliedBuffer.length && timingSafeEqual(expectedBuffer, suppliedBuffer);
+function decodeClaims(token) {
+  try {
+    const payload = token.split('.')[1];
+    return JSON.parse(Buffer.from(payload, 'base64url').toString('utf8'));
+  } catch {
+    return {};
+  }
+}
+
+async function verifyAdminRequest(req) {
+  const authorization = req.headers.authorization || '';
+  const accessToken = authorization.replace(/^Bearer\s+/i, '').trim();
+  const url = process.env.SUPABASE_URL;
+  const publicKey = process.env.SUPABASE_PUBLISHABLE_KEY || process.env.SUPABASE_ANON_KEY;
+  const adminEmail = (process.env.ADMIN_EMAIL || '').trim().toLowerCase();
+  if (!accessToken || !url || !publicKey || !adminEmail) return false;
+
+  // Ask Supabase Auth to validate the access token; never trust a decoded JWT alone.
+  const response = await fetch(`${url.replace(/\/$/, '')}/auth/v1/user`, {
+    headers: { apikey: publicKey, Authorization: `Bearer ${accessToken}` },
+  });
+  if (!response.ok) return false;
+  const user = await response.json();
+  const claims = decodeClaims(accessToken);
+  return user.email?.toLowerCase() === adminEmail && claims.aal === 'aal2';
 }
 
 async function kvCommand(command) {
-  // Upstash's Vercel integration creates UPSTASH_* variables. Keep KV_* as
-  // supported aliases for existing/manual configurations.
   const url = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
   const token = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
   if (!url || !token) throw new Error('Inbox storage is not configured.');
@@ -48,13 +62,13 @@ async function kvCommand(command) {
 
 export default async function handler(req, res) {
   if (req.method === 'GET') {
-    if (!isAuthorized(req)) return sendJson(res, 401, { error: 'Enter the customer inbox access token to continue.' });
     try {
+      if (!(await verifyAdminRequest(req))) return sendJson(res, 401, { error: 'Sign in as the authorized admin and complete authenticator verification.' });
       const rows = await kvCommand(['LRANGE', STORE_KEY, '0', '99']);
       return sendJson(res, 200, { messages: (rows || []).map((row) => JSON.parse(row)) });
     } catch (error) {
       console.error('Could not load customer enquiries:', error);
-      return sendJson(res, 503, { error: 'Could not load the inbox. Check that the Upstash Redis settings are configured.' });
+      return sendJson(res, 503, { error: 'Could not load the inbox. Check Supabase Auth and Upstash configuration.' });
     }
   }
 
@@ -75,16 +89,7 @@ export default async function handler(req, res) {
     return sendJson(res, 503, { error: 'Enquiry email is not configured yet. Please contact us by email or phone.' });
   }
 
-  const enquiry = {
-    id: `enquiry-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
-    name,
-    email,
-    type,
-    message,
-    date: new Date().toISOString(),
-    read: false,
-  };
-
+  const enquiry = { id: `enquiry-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`, name, email, type, message, date: new Date().toISOString(), read: false };
   try {
     await kvCommand(['LPUSH', STORE_KEY, JSON.stringify(enquiry)]);
     await kvCommand(['LTRIM', STORE_KEY, '0', '499']);
@@ -114,6 +119,5 @@ export default async function handler(req, res) {
     console.error('Could not send enquiry notification:', error);
     return sendJson(res, 202, { ok: true, emailSent: false, message: 'Your enquiry was saved, but the email notification could not be sent. It is available in the customer inbox.' });
   }
-
   return sendJson(res, 201, { ok: true, emailSent: true });
 }
