@@ -1,6 +1,7 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import '../styles.css';
+import { BRAND_LOGO } from './brand.js';
 import dressCodeImage from './assets/farmcox-dress-code.jpg';
 import officeImage from './assets/farmcox-office.jpg';
 import welcomeBrochureImage from './assets/farmcox-welcome-brochure.jpg';
@@ -26,11 +27,7 @@ const qualityStandards = [
 function Brand({ footer = false }) {
   return (
     <span className={`brand${footer ? ' footer-brand' : ''}`}>
-      <img
-        className="brand-logo"
-        src={`${import.meta.env.BASE_URL}src/cf293db8-5084-4caa-a805-b828ee1e4d26.jpeg`}
-        alt="FARMCOX"
-      />
+      <img className="brand-logo" src={BRAND_LOGO} alt="FARMCOX" />
     </span>
   );
 }
@@ -38,6 +35,23 @@ function Brand({ footer = false }) {
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [formStatus, setFormStatus] = useState('');
+  const [publicContent, setPublicContent] = useState(null);
+
+  useEffect(() => {
+    let active = true;
+    fetch('/api/public-content', { cache: 'no-store' })
+      .then(async (response) => {
+        if (!response.headers.get('content-type')?.includes('application/json')) {
+          throw new Error('The website API is unavailable.');
+        }
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(result.error || 'Could not load published website content.');
+        return result;
+      })
+      .then((result) => { if (active) setPublicContent(result); })
+      .catch((error) => console.error('Published site content could not be loaded:', error));
+    return () => { active = false; };
+  }, []);
 
   function handleSubmit(event) {
     event.preventDefault();
@@ -47,6 +61,8 @@ function App() {
   function closeMenu() {
     setMenuOpen(false);
   }
+
+  const displayedProducts = publicContent ? publicContent.products : products;
 
   return (
     <>
@@ -68,6 +84,8 @@ function App() {
             <a href="#products" onClick={closeMenu}>Products</a>
             <a href="#quality" onClick={closeMenu}>Quality</a>
             <a href="#partners" onClick={closeMenu}>Partners</a>
+            <a href="/store" onClick={closeMenu}>Store</a>
+            <a href="/blog" onClick={closeMenu}>Blog</a>
             <a className="nav-contact" href="#contact" onClick={closeMenu}>Contact us</a>
           </nav>
         </div>
@@ -79,8 +97,8 @@ function App() {
           <div className="container hero-grid">
             <div className="hero-copy">
               <p className="eyebrow">Affordable <span>•</span> Reliable</p>
-              <h1>Animal health.<br /><em>Dependable support.</em></h1>
-              <p className="hero-lead">Practical veterinary pharmaceutical and animal-health products for poultry and livestock production across Nigeria.</p>
+              <h1>{publicContent?.pages?.headline || <>Animal health.<br /><em>Dependable support.</em></>}</h1>
+              <p className="hero-lead">{publicContent?.pages?.intro || 'Practical veterinary pharmaceutical and animal-health products for poultry and livestock production across Nigeria.'}</p>
               <div className="hero-actions">
                 <a className="button button-primary" href="#products">Explore products <span aria-hidden="true">→</span></a>
                 <a className="button button-secondary" href="#contact">Talk to our team</a>
@@ -110,7 +128,7 @@ function App() {
           <div className="container about-grid">
             <div><p className="section-label">About FARMCOX</p><h2>Practical solutions for a stronger livestock sector.</h2></div>
             <div className="about-copy">
-              <p>FARMCOX AGRO-ALLIED LTD is committed to making practical animal-health products accessible to the livestock sector.</p>
+              <p>{publicContent?.pages?.about || 'FARMCOX AGRO-ALLIED LTD is committed to making practical animal-health products accessible to the livestock sector.'}</p>
               <p>Our approach is built around documented processes, quality oversight, accurate product information and strong relationships throughout the animal-health value chain.</p>
             </div>
           </div>
@@ -134,14 +152,14 @@ function App() {
           <div className="container">
             <div className="section-heading">
               <div><p className="section-label">Our products</p><h2>Animal-health solutions you can review.</h2></div>
-              <p>Seven products are listed below with their NAFDAC registration numbers.</p>
+              <p>{displayedProducts.length} products are listed below with their NAFDAC registration numbers.</p>
             </div>
             <div className="product-feature">
               <img src={productRangeImage} alt="FARMCOX product range" />
               <div className="product-feature-copy">
                 <p className="section-label">Product range</p>
                 <h3>Practical support across poultry and livestock care.</h3>
-                <p>Explore the FARMCOX range for nutritional support, anticoccidiosis, antibacterial care and respiratory or growth support.</p>
+                <p>{publicContent?.pages?.productsIntro || 'Explore the FARMCOX range for nutritional support, anticoccidiosis, antibacterial care and respiratory or growth support.'}</p>
                 <a className="text-link dark-link" href="#contact">Enquire about a product <span>→</span></a>
               </div>
             </div>
@@ -149,7 +167,7 @@ function App() {
               <div className="product-row table-head" role="row">
                 <span role="columnheader">Product</span><span role="columnheader">Category</span><span role="columnheader">Regulatory status</span><span role="columnheader">NAFDAC number</span>
               </div>
-              {products.map((product) => {
+              {displayedProducts.map((product) => {
                 const registered = Boolean(product.number);
                 return (
                   <div className="product-row" role="row" key={product.name}>
@@ -229,6 +247,9 @@ function App() {
             <h3>Explore</h3>
             <a href="#about">About us</a><br></br>
             <a href="#products">Our products</a><br></br>
+            <a href="/store">Online store</a><br></br>
+            <a href="/blog">Blog</a><br></br>
+            <a href="/team">Our team</a><br></br>
             <a href="#quality">Quality assurance</a><br></br>
             <a href="#partners">Distribution partners</a><br></br>
           </div>

@@ -2,5 +2,14 @@
   "framework": null,
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
-  "installCommand": "rm -rf node_modules && npm ci"
+  "installCommand": "rm -rf node_modules && npm ci",
+  "rewrites": [
+    { "source": "/store", "destination": "/portal.html?view=store" },
+    { "source": "/blog", "destination": "/portal.html?view=blog" },
+    { "source": "/team", "destination": "/portal.html?view=team" },
+    { "source": "/account", "destination": "/portal.html?view=account" },
+    { "source": "/staff", "destination": "/portal.html?view=staff" },
+    { "source": "/pages/:slug", "destination": "/portal.html?view=page&slug=:slug" },
+    { "source": "/posts/:slug", "destination": "/portal.html?view=post&slug=:slug" }
+  ]
 }
