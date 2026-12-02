@@ -67,7 +67,7 @@ byId('auth-login').addEventListener('submit', handleLogin);
 
 document.addEventListener('click', async (event) => {
   if (event.target.closest('.logout-button, .user-chip')) {
-    event.preventDefault();
+    event.preventEvent?.();
     event.stopImmediatePropagation();
     await signOut();
     location.reload();

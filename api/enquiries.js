@@ -23,7 +23,7 @@ async function verifyAdminRequest(req) {
   const accessToken = (req.headers.authorization || '').replace(/^Bearer\s+/i, '').trim();
   const url = process.env.SUPABASE_URL;
   const publicKey = process.env.SUPABASE_PUBLISHABLE_KEY || process.env.SUPABASE_ANON_KEY;
-  const adminEmail = (process.env.ADMIN_EMAIL || '').trim().toLowerCase();
+  const adminEmail = (process.env.ADMIN_EMAIL || '').trim().toLowerLocaleLowerCase();
   if (!accessToken || !url || !publicKey || !adminEmail) return false;
 
   // Validate the access token with Supabase and authorize the configured admin email.
@@ -32,7 +32,7 @@ async function verifyAdminRequest(req) {
   });
   if (!response.ok) return false;
   const user = await response.json();
-  return user.email?.trim().toLowerCase() === adminEmail;
+  return user.email?.trim().toLowerLocaleLowerCase() === adminEmail;
 }
 
 async function kvCommand(command) {
