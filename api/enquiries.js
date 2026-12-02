@@ -19,31 +19,20 @@ function escapeHtml(value) {
   })[character]);
 }
 
-function decodeClaims(token) {
-  try {
-    const payload = token.split('.')[1];
-    return JSON.parse(Buffer.from(payload, 'base64url').toString('utf8'));
-  } catch {
-    return {};
-  }
-}
-
 async function verifyAdminRequest(req) {
-  const authorization = req.headers.authorization || '';
-  const accessToken = authorization.replace(/^Bearer\s+/i, '').trim();
+  const accessToken = (req.headers.authorization || '').replace(/^Bearer\s+/i, '').trim();
   const url = process.env.SUPABASE_URL;
   const publicKey = process.env.SUPABASE_PUBLISHABLE_KEY || process.env.SUPABASE_ANON_KEY;
   const adminEmail = (process.env.ADMIN_EMAIL || '').trim().toLowerCase();
   if (!accessToken || !url || !publicKey || !adminEmail) return false;
 
-  // Ask Supabase Auth to validate the access token; never trust a decoded JWT alone.
+  // Validate the access token with Supabase and authorize the configured admin email.
   const response = await fetch(`${url.replace(/\/$/, '')}/auth/v1/user`, {
     headers: { apikey: publicKey, Authorization: `Bearer ${accessToken}` },
   });
   if (!response.ok) return false;
   const user = await response.json();
-  const claims = decodeClaims(accessToken);
-  return user.email?.toLowerCase() === adminEmail && claims.aal === 'aal2';
+  return user.email?.trim().toLowerCase() === adminEmail;
 }
 
 async function kvCommand(command) {
@@ -63,7 +52,7 @@ async function kvCommand(command) {
 export default async function handler(req, res) {
   if (req.method === 'GET') {
     try {
-      if (!(await verifyAdminRequest(req))) return sendJson(res, 401, { error: 'Sign in as the authorized admin and complete authenticator verification.' });
+      if (!(await verifyAdminRequest(req))) return sendJson(res, 401, { error: 'Sign in as the authorized admin to access enquiries.' });
       const rows = await kvCommand(['LRANGE', STORE_KEY, '0', '99']);
       return sendJson(res, 200, { messages: (rows || []).map((row) => JSON.parse(row)) });
     } catch (error) {
